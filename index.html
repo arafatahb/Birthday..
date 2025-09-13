@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>শুভ জন্মদিন, নুসরত!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tiro+Bangla&display=swap');
+        body {
+            font-family: 'Tiro Bangla', sans-serif;
+            background: linear-gradient(to top, #ff7e5f, #feb47b, #ff7e5f);
+            color: #fff;
+            overflow: hidden;
+            position: relative;
+        }
+        .page {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            box-sizing: border-box;
+            background-size: cover;
+            background-position: center;
+            animation: fadeIn 1s ease-in-out;
+        }
+        .active {
+            display: flex;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .message {
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: slideIn 1s ease-out;
+        }
+        .message-p {
+            font-size: 1.5rem;
+            margin-top: 1rem;
+            line-height: 1.6;
+        }
+        .next-btn {
+            background-color: #fff;
+            color: #ff6347;
+            padding: 0.75rem 2rem;
+            border-radius: 9999px;
+            font-weight: bold;
+            margin-top: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+            cursor: pointer;
+        }
+        .next-btn:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 6px 8px rgba(0,0,0,0.2);
+        }
+
+        .confetti-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #ffd700;
+            opacity: 0;
+            transform-origin: center;
+            animation: fall 3s ease-in-out infinite;
+        }
+        .confetti:nth-child(2n) { background-color: #ff69b4; animation-delay: 0.5s; }
+        .confetti:nth-child(3n) { background-color: #00ced1; animation-delay: 1s; }
+        .confetti:nth-child(4n) { background-color: #9370db; animation-delay: 1.5s; }
+        .confetti:nth-child(5n) { background-color: #ffa500; animation-delay: 2s; }
+        .confetti:nth-child(6n) { background-color: #adff2f; animation-delay: 2.5s; }
+        
+        @keyframes fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+    </style>
+</head>
+<body class="bg-gradient-to-t from-rose-400 to-orange-300">
+
+    <!-- Confetti animation -->
+    <div class="confetti-container"></div>
+
+    <div id="page-container">
+        <!-- Page 1 -->
+        <div id="page-1" class="page active">
+            <h1 class="message">🎉✨ শুভ জন্মদিন Nusrat! ✨🎂💖</h1>
+            <button onclick="nextPage()" class="next-btn">Next</button>
+        </div>
+
+        <!-- Page 2 -->
+        <div id="page-2" class="page">
+            <h1 class="message">🌹 তোমার জীবনের প্রতিটি দিন হোক</h1>
+            <p class="message-p">আনন্দে ভরা, সুস্থতায় ভরা আর সফলতায় আলোকিত 🌟</p>
+            <button onclick="nextPage()" class="next-btn">Next</button>
+        </div>
+
+        <!-- Page 3 -->
+        <div id="page-3" class="page">
+            <h1 class="message">😊 সবসময় হাসিখুশি থেকো,</h1>
+            <p class="message-p">🌈 তোমার স্বপ্নগুলো একে একে পূর্ণ হোক,
+                আর জীবনের পথে আসুক শুধু সুন্দর মুহূর্ত। 💫</p>
+            <button onclick="nextPage()" class="next-btn">Next</button>
+        </div>
+
+        <!-- Page 4 -->
+        <div id="page-4" class="page">
+            <h1 class="message">💌 অতীত যেমনই হোক না কেন,</h1>
+            <p class="message-p">আমি সবসময় তোমার ভালো থাকার প্রার্থনা করি 🙏
+                দূরে থেকেও রইলো আমার মঙ্গলকামনা 🤍</p>
+        </div>
+    </div>
+
+    <script>
+        let currentPage = 1;
+        const totalPages = 4;
+        const pageContainer = document.getElementById('page-container');
+        const confettiContainer = document.querySelector('.confetti-container');
+
+        // Create confetti particles
+        function createConfetti() {
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = `${Math.random() * 100}vw`;
+                confetti.style.animationDelay = `${Math.random() * 2}s`;
+                confettiContainer.appendChild(confetti);
+            }
+        }
+        
+        window.onload = function() {
+            createConfetti();
+        };
+
+        function nextPage() {
+            const current = document.getElementById(`page-${currentPage}`);
+            current.classList.remove('active');
+
+            currentPage++;
+
+            if (currentPage > totalPages) {
+                // You can add a final message or a return to the start here.
+                currentPage = 1; 
+            }
+
+            const next = document.getElementById(`page-${currentPage}`);
+            next.classList.add('active');
+        }
+
+    </script>
+</body>
+</html>
+
